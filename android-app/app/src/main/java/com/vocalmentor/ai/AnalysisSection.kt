@@ -85,6 +85,7 @@ fun AnalysisSection(file: File, ready: Boolean) {
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         result?.let { ResultCard(it) }
+        HistorySection(server = server, latest = result)
     }
 }
 
