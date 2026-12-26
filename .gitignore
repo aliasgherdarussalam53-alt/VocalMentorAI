@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.wav
+datasets/
+*.iml
+.gradle/
+.idea/
+build/
+local.properties
