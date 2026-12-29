@@ -11,13 +11,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,9 +37,8 @@ private fun noteName(midi: Int) = "${NOTE_NAMES[midi % 12]}${midi / 12 - 1}"
 private fun noteFrequency(midi: Int) = 440.0 * 2.0.pow((midi - 69) / 12.0)
 
 @Composable
-fun AnalysisSection(file: File, ready: Boolean) {
-    var server by remember { mutableStateOf("http://192.168.100.154:8000") }
-    var midi by remember { mutableIntStateOf(48) } // C3
+fun AnalysisSection(file: File, ready: Boolean, server: String) {
+    var midi by rememberSaveable { mutableIntStateOf(48) } // C3
     // A new recording clears the old result.
     var result by remember(ready) { mutableStateOf<Analysis?>(null) }
     var error by remember(ready) { mutableStateOf<String?>(null) }
@@ -60,13 +59,6 @@ fun AnalysisSection(file: File, ready: Boolean) {
                 Text("Higher")
             }
         }
-        OutlinedTextField(
-            value = server,
-            onValueChange = { server = it },
-            label = { Text("Server address") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
         Button(
             modifier = Modifier.fillMaxWidth(),
             enabled = ready && !busy,
@@ -85,7 +77,6 @@ fun AnalysisSection(file: File, ready: Boolean) {
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         result?.let { ResultCard(it) }
-        HistorySection(server = server, latest = result)
     }
 }
 

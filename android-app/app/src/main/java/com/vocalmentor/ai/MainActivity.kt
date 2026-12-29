@@ -22,7 +22,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -57,16 +56,14 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             MaterialTheme(colorScheme = AppColors) {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    RecordingScreen(Modifier.padding(innerPadding))
-                }
+                VocalMentorApp()
             }
         }
     }
 }
 
 @Composable
-fun RecordingScreen(modifier: Modifier = Modifier) {
+fun RecordingScreen(server: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val file = remember { File(context.cacheDir, "recording.wav") }
     val recorder = remember { WavRecorder() }
@@ -167,6 +164,6 @@ fun RecordingScreen(modifier: Modifier = Modifier) {
         ) {
             Text("Play recording")
         }
-        AnalysisSection(file = file, ready = hasRecording && !isRecording)
+        AnalysisSection(file = file, ready = hasRecording && !isRecording, server = server)
     }
 }
